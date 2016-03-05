@@ -4,7 +4,7 @@ API
 api/v1/init-user [post]
 {
    "userId": "bär"
-   "sprache": "deutsch"
+   "lang": "german"
 }
 
 200
