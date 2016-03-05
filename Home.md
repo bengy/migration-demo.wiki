@@ -1,4 +1,4 @@
-API 
+### API 
 
 ```coffee
 # Init API
@@ -63,4 +63,31 @@ response: 200, array
    content: ""
  }
 ]
+```
+
+### Git 
+```bash
+_
+|-master            #
+|-frontend          # frontend folder
+|-frontend-build    # frontend with www/build not ignored
+```
+
+### Folder structure
+
+### Ionic
+[Ionic Introduction](http://ionicframework.com/docs/v2/getting-started/installation/) 
+```
+# Deps 
+# install node, npm
+
+# then...
+npm install -g ionic@beta
+
+# Run in dev mode
+ionic serve --platform android
+
+# Make app
+ionic platform add ios
+ionic build ios
 ```
