@@ -1,6 +1,7 @@
 API 
 
 ```coffee
+# Init API
 api/v1/init-user [post]
 {
    "userId": "bär"
@@ -12,6 +13,8 @@ api/v1/init-user [post]
    "status": "done" | "taken"
 }
 
+
+# Events API
 api/v1/events?lang=de&from=2016-01-02&until=2016-03-31 [get]
 api/v1/events?lang=de&from=2016-01-02&limit=8 [get]
 api/v1/events?lang=de&limit=8 [get]
@@ -26,4 +29,23 @@ api/v1/events?lang=de [get]
  }
 ]
 
+
+# Chat API
+api/v1/message [post]
+{
+   from: ""
+   to: ""
+   title: ""
+   content: ""
+}
+
+api/v1/messages?for="user"&limit=8 [get]
+[
+ {
+   from: ""
+   to: ""
+   title: ""
+   content: ""
+ }
+]
 ```
