@@ -84,6 +84,9 @@ _
 # then...
 npm install -g ionic@beta
 
+# install the dependencies.
+npm install
+
 # Run in dev mode
 ionic serve --platform android
 
