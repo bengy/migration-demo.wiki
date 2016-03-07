@@ -1,8 +1,10 @@
 URL to Heroku-Preview: [http://flucht.herokuapp.com](http://flucht.herokuapp.com)
 
+A Heroku-Account linked to this project is needed to contribute to the preview.  To become a contributor mail [Tobias](mailto:toschill@htwg-konstanz.de).
+
 To push Files to Heroku:
 
-1. install heroku-toolbelt (brew)
+1. install heroku-toolbelt
 
 2. Set login credentials ```heroku login```
 
