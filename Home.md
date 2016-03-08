@@ -11,10 +11,13 @@ api/v1/user [post]
    "lang": "german"
 }
 
-response: 200, object
-{
+response: 200, object Array
+[{
    "status": "done" | "taken"
-}
+}, 
+{
+   "userId": "1"
+}]
 
 # Update User
 api/v1/user [post]
@@ -55,7 +58,7 @@ response: 200, object
 # Events API
 # ==================
 
-# Fetch
+# Fetch events
 api/v1/events?lang=de&from=1425780061&until=1425956461 [get]
 api/v1/events?lang=de&from=1425780061&limit=8 [get]
 api/v1/events?lang=de&limit=8 [get]
@@ -64,12 +67,53 @@ api/v1/events?lang=de [get]
 response: 200, array
 [
  {
-   "name": "Test"
+   "eventId": "1"
+   "name": "Playstation"
+   "desc": "Games and More in the Gemeinschaftshaus"
    "from": 0000 # utc epch in ms
    "to": 0000 # utc epch in ms
  }
 ]
 
+#Fetch event
+api/v1/event/1 [get] #1 is eventId
+response: 200, object
+ {
+   "eventId": "1"
+   "name": "Playstation"
+   "desc": "Games and More in the Gemeinschaftshaus"
+   "from": 0000 # utc epch in ms
+   "to": 0000 # utc epch in ms
+ }
+
+#Post event
+api/v1/event [post]
+ {
+   "name": "Footbal"
+   "desc": "Footballsession at the midtown-court"
+   "from": 1425780061 # utc epch in ms
+   "to": 1425956461 # utc epch in ms
+ }
+response: 200, object
+[{
+   "status": "done"
+},{
+   "eventId": "1"
+}]
+
+#Update event
+api/v1/event [post]
+ {
+   "eventId": "2" # eventId triggers update
+   "name": "Footbal"
+   "desc": "Footballsession at the Olympiastadion"
+   "from": 1425780061 # utc epch in ms
+   "to": 1425956461 # utc epch in ms
+ }
+response: 200, object
+{
+   "status": "updated"
+}
 
 # Chat API
 # ==================
