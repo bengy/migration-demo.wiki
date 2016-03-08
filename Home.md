@@ -1,11 +1,13 @@
 ### API 
 
 ```coffee
-# Init API
+# User API
 # ==================
-api/v1/init-user [post]
+
+# Create User
+api/v1/user [post]
 {
-   "userId": "bär"
+   "name": "bär"
    "lang": "german"
 }
 
@@ -14,13 +16,48 @@ response: 200, object
    "status": "done" | "taken"
 }
 
+# Update User
+api/v1/user [post]
+{
+   "clientId":"1"  #clientId in post triggers update
+   "name": "bär"
+   "lang": "arabic"
+}
+response: 200, object
+{
+   "status": "updated"
+}
+
+# Get Users
+api/v1/users [get]
+response: 200, object Array
+[{
+   "clientId":"1"  
+   "name": "bär"
+   "lang": "arabic"
+},
+{
+   "clientId":"2"  
+   "name": "hase"
+   "lang": "german"
+}]
+
+# Get User
+api/v1/user/1 [get] #1 is userId
+
+response: 200, object
+{
+   "clientId":"1"  
+   "name": "bär"
+   "lang": "arabic"
+}
 
 # Events API
 # ==================
 
 # Fetch
-api/v1/events?lang=de&from=2016-01-02&until=2016-03-31 [get]
-api/v1/events?lang=de&from=2016-01-02&limit=8 [get]
+api/v1/events?lang=de&from=1425780061&until=1425956461 [get]
+api/v1/events?lang=de&from=1425780061&limit=8 [get]
 api/v1/events?lang=de&limit=8 [get]
 api/v1/events?lang=de [get]
 
