@@ -13,4 +13,4 @@ To push Files to Heroku:
 4. Push to Heroku ```git subtree push --prefix backend heroku master``` from project root.
 
 
-During development you can reset the DB with ```heroku pg:reset DATABASE_URL``` -> be careful this destroys all the Data saved in the DB.
+During development you can reset the DB with ```heroku pg:reset DATABASE_URL``` -> be careful this destroys all the data saved in the DB.
