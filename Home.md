@@ -112,7 +112,7 @@ api/v1/event [post]
  }
 response: 200, object
 {
-   "status": "updated"
+   "status": "updated" | "null" # null if id was not found
 }
 
 # Chat API
