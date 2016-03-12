@@ -55,6 +55,12 @@ response: 200, object
    "lang": "arabic"
 }
 
+# Delete User
+api/v1/user/1 [delete] #1 is userId
+response: 200, object
+{
+   "status":"deleted" | "null" #null if id wasn't found
+}
 # Events API
 # ==================
 
@@ -113,6 +119,13 @@ api/v1/event [post]
 response: 200, object
 {
    "status": "updated" | "null" # null if id was not found
+}
+
+# Delete Event
+api/v1/event/1 [delete] #1 is eventId
+response: 200, object
+{
+   "status":"deleted" | "null" #null if id wasn't found
 }
 
 # Chat API
