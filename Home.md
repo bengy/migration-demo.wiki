@@ -158,7 +158,7 @@ api/v1/request [post]
 }
 response: 200, object
 {
-   "status": "updated" | "null" # null if requestId not found
+   "status": "updated" | "null" | "no cycles" # no cycles if requestId==replyTo.requestId 
 }
 
 # Get Requests
@@ -168,15 +168,15 @@ response: 200, object Array
    "requestId" : "324234"
    "title": "Fahrrad gesucht",
    "desc": "Wir suchen ein Fahrrad für einen Flüchtlingsvater...",
-   "user": "Agi",
-   "replyTo" : "894678234" #RequestId
+   "user": "{"userId":...}",  # Nested User as Json | null
+   "replyTo" : "{"requestId":...}" # Nested Request as Json | null
 },
 {
    "requestId" : "324234"
    "title": "Fußball gesucht",
    "desc": "Wir suchen ein Fußball für einen Flüchtlingsvater...",
-   "user": "Agi",
-   "replyTo" : "894678234" #RequestId
+   "user": "{"userId":...}",  # Nested User as Json | null
+   "replyTo" : "{"requestId":...}" # Nested Request as Json | null
 }]
 
 # Get Request
@@ -187,8 +187,8 @@ response: 200, object
    "requestId" : "324234"
    "title": "Fußball gesucht",
    "desc": "Wir suchen ein Fußball für einen Flüchtlingsvater...",
-   "user": "Agi",
-   "replyTo" : "894678234" #RequestId
+   "user": "{"userId":...}",  # Nested User as Json | null
+   "replyTo" : "{"requestId":...}" # Nested Request as Json | null
 }
 
 # Delete Request
