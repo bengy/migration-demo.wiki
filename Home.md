@@ -128,35 +128,6 @@ response: 200, object
    "status":"deleted" | "null" #null if id wasn't found
 }
 
-# Chat API
-# ==================
-
-# Send
-api/v1/message [post]
-{
-   from: ""
-   to: ""
-   title: ""
-   content: ""
-}
-response: 200, object
-{
-   status: "success"|"failed" 
-   statusMessage: "Error: error xy."
-}
-
-# Receive
-api/v1/messages?for="user"&limit=8 [get]
-
-response: 200, array
-[
- {
-   from: ""
-   to: ""
-   title: ""
-   content: ""
- }
-]
 ```
 
 ### Git 
