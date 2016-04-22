@@ -128,6 +128,76 @@ response: 200, object
    "status":"deleted" | "null" #null if id wasn't found
 }
 
+# Requests API
+# ==================
+
+# Create Request
+api/v1/request [post]
+{
+   "title": "Fahrrad gesucht",
+   "desc": "Wir suchen ein Fahrrad für einen Flüchtlingsvater...",
+   "user": "Agi",
+   "replyTo" : "894678234" #RequestId
+}
+
+response: 200, object Array
+[{
+   "status": "done" | "null"
+}, 
+{
+   "requestId": "32987234" #RequestId
+}]
+
+# Update Request
+api/v1/request [post]
+{
+  "title": "Fahrrad gesucht",
+   "desc": "Wir suchen ein Fahrrad für einen Flüchtlingsvater...",
+   "user": "Agi",
+   "replyTo" : "894678234" #RequestId
+}
+response: 200, object
+{
+   "status": "updated" | "null" # null if requestId not found
+}
+
+# Get Requests
+api/v1/requests [get]
+response: 200, object Array
+[{
+   "requestId" : "324234"
+   "title": "Fahrrad gesucht",
+   "desc": "Wir suchen ein Fahrrad für einen Flüchtlingsvater...",
+   "user": "Agi",
+   "replyTo" : "894678234" #RequestId
+},
+{
+   "requestId" : "324234"
+   "title": "Fußball gesucht",
+   "desc": "Wir suchen ein Fußball für einen Flüchtlingsvater...",
+   "user": "Agi",
+   "replyTo" : "894678234" #RequestId
+}]
+
+# Get Request
+api/v1/request/1 [get] #1 is requestId
+
+response: 200, object
+{
+   "requestId" : "324234"
+   "title": "Fußball gesucht",
+   "desc": "Wir suchen ein Fußball für einen Flüchtlingsvater...",
+   "user": "Agi",
+   "replyTo" : "894678234" #RequestId
+}
+
+# Delete Request
+api/v1/request/1 [delete] #1 is requestId
+response: 200, object
+{
+   "status":"deleted" | "null" #null if id wasn't found
+}
+
 ```
 
 ### Git 
