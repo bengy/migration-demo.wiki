@@ -1,9 +1,7 @@
 ### API 
 
+#### User API
 ```coffee
-# User API
-# ==================
-
 # Create User
 api/v1/user [post]
 {
@@ -61,8 +59,11 @@ response: 200, object
 {
    "status":"deleted" | "null" #null if id wasn't found
 }
-# Events API
-# ==================
+```
+
+
+#### Events API
+```coffee
 
 # Fetch events
 api/v1/events?lang=de&from=1425780061&until=1425956461 [get]
@@ -127,9 +128,10 @@ response: 200, object
 {
    "status":"deleted" | "null" #null if id wasn't found
 }
+```
 
-# Requests API
-# ==================
+#### Requests API
+```coffee
 
 # Create Request
 api/v1/request [post]
