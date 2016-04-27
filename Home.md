@@ -202,6 +202,66 @@ response: 200, object
 
 ```
 
+#### Info API
+```coffee
+# Create Info
+api/v1/info [post]
+{
+   "content": "<a>This is <b>HTML</b> code<a>"
+}
+
+response: 200, object Array
+[{
+   "status": "done"
+}, 
+{
+   "infoId": "1"
+}]
+
+# Update Info
+api/v1/info [post]
+{
+   "infoId":"1"  #infoId in post triggers update
+   "content": "<a>This is <b>HTML</b> code<a>"
+}
+response: 200, object
+{
+   "status": "updated"
+}
+
+# Get Infos
+api/v1/infos [get]
+response: 200, object Array
+[{
+   "infoId":"1"  
+   "content": "<a>This is <b>HTML</b> code<a>"
+   "timestamp": "23443543" #Epoch time when info was created - set in backend
+},
+{
+   "infoId":"2"  
+   "content": "<a>This is <b>HTML</b> code<a>"
+   "timestamp": "4562456" #Epoch time when info was created - set in backend
+}]
+
+# Get Info
+api/v1/info/1 [get] #1 is infoId
+
+response: 200, object
+{
+   "infoId":"1"  
+   "content": "<a>This is <b>HTML</b> code<a>"
+   "timestamp": "4562456" #Epoch time when info was created - set in backend
+}
+
+# Delete Info
+api/v1/info/1 [delete] #1 is infoId
+response: 200, object
+{
+   "status":"deleted" | "null" #null if id wasn't found
+}
+```
+
+
 ### Git 
 ```bash
 _
